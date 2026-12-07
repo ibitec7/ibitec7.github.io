@@ -1,6 +1,7 @@
 pages:
 # NOTE: `name` field must match the `navbar_title` field in the page's front matter to ensure the correct page is highlighted in the navbar.
 #       For example, the `navbar_title` field in `showcase.html` is "Showcase" and the `name` field here should also be "Showcase"
+# `name_short` is what a phone-sized toolbar shows when the full label is too wide for one line.
 - name: Home
   url: /
 - name: Publications
@@ -8,6 +9,7 @@ pages:
 - name: Projects
   url: /projects
 - name: Resume (CV)
+  name_short: CV
   url: /assets/pdf/Ibrahim_Resume.pdf
   target: _blank
 # - name: Home (Layout 2)

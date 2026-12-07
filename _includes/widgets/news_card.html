@@ -1,7 +1,7 @@
 {% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
 
-<div class="my-3 bg-white shadow-sm rounded-xl news-card">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> News</h6>
+<div class="my-3 news-card">
+    <h6 class="card-head"><i class="fas fa-rss"></i><span>News</span></h6>
     <div class="px-3 pb-1 small">
         {% for year in news_by_year %}
         <div class="media py-1 {% if not_first -%}border-top border-gray{%- endif %}">
@@ -11,9 +11,9 @@
                 {% for item in year.items %}
                 <div class="my-1 d-flex">
                     <div class="{% if item.highlight %}news-item-highlight{% endif %}">
-                        {% if item.highlight %}<i class="fas fa-award news-flag" title="Highlight"></i>{% endif %}{{ item.title }}
+                        {% if item.highlight %}<i class="fas fa-award news-flag" title="Highlight" aria-label="Highlight"></i>{% endif %}{{ item.title }}
                     </div>
-                    <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date | date: "%b %d" }}</i></div>
+                    <div class="ml-auto mt-auto text-muted no-break">{{ item.date | date: "%b %d" }}</div>
                 </div>
                 {% endfor %}
             </div>

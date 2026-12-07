@@ -2,17 +2,14 @@
 {% assign listed = projects | where: "show_on_home", true %}
 {% assign limit = include.limit | default: 4 %}
 
-<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0">
-        <i class="fas fa-code-branch"></i> Projects
-        <a href="{{ 'projects' | relative_url }}">(view all <i class="fas fa-angle-double-right"></i>)</a>
+<div class="my-3 bg-white">
+    <h6 class="card-head">
+        <i class="fas fa-code-branch"></i><span>Projects</span>
+        <a class="card-head-link" href="{{ 'projects' | relative_url }}">View all <i class="fas fa-angle-right"></i></a>
     </h6>
     <div class="px-4 pb-2">
         {% for item in listed limit: limit %}
             {% include widgets/project_item.html item=item detailed=false %}
         {% endfor %}
     </div>
-    <h6 class="d-block p-3 mt-0 text-right">
-        <a href="{{ 'projects' | relative_url }}">All projects <i class="fas fa-angle-double-right"></i></a>
-    </h6>
 </div>

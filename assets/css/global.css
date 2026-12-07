@@ -1,118 +1,123 @@
 @charset "utf-8";
 
 /* ==========================================================================
-   Palette
-   Light is the default. `html[data-theme="dark"]` is applied by
-   assets/js/theme.js, and the values below are mirrored for readers whose OS
-   asks for dark before they have made a choice.
+   Palette — one neutral system, two themes.
+   Light is plain white canvas with hairline structure; dark is true black.
+   No gradients, no coloured tint: hierarchy comes from type weight, spacing
+   and a 1px border. `html[data-theme="dark"]` is set by assets/js/theme.js
+   before first paint.
    ========================================================================== */
 
 :root {
     color-scheme: light;
 
-    /* --- Canvas -------------------------------------------------------- */
-    /* The ambient field is what the glass actually refracts: without a
-       coloured, non-flat backdrop, blur() has nothing to work with. */
-    --page-bg: #dfe4ec;
+    /* --- Canvas: a neutral field for the glass to refract --------------- */
+    --page-bg: #eaecf0;
     --ambient:
-        radial-gradient(1250px 820px at 4% -12%, rgba(58, 118, 255, 0.62), transparent 62%),
-        radial-gradient(1050px 700px at 98% -2%, rgba(150, 82, 255, 0.52), transparent 58%),
-        radial-gradient(980px 760px at 46% 116%, rgba(0, 184, 172, 0.42), transparent 64%),
-        radial-gradient(820px 620px at 76% 34%, rgba(255, 112, 186, 0.30), transparent 66%),
-        radial-gradient(700px 520px at 24% 72%, rgba(120, 170, 255, 0.34), transparent 68%);
+        radial-gradient(1150px 760px at 4% -12%, rgba(255, 255, 255, 0.95), transparent 62%),
+        radial-gradient(620px 460px at 68% 4%, rgba(255, 255, 255, 0.92), transparent 62%),
+        radial-gradient(760px 560px at 22% 46%, rgba(255, 255, 255, 0.55), transparent 66%),
+        radial-gradient(1000px 720px at 58% -18%, rgba(255, 255, 255, 0.75), transparent 60%),
+        radial-gradient(900px 640px at 102% 6%, rgba(9, 9, 11, 0.06), transparent 58%),
+        radial-gradient(1000px 720px at 30% 108%, rgba(9, 9, 11, 0.07), transparent 62%),
+        radial-gradient(900px 680px at 96% 96%, rgba(255, 255, 255, 0.85), transparent 60%);
 
-    /* --- Glass system -------------------------------------------------- */
-    --radius: 1rem;
-    --glass: rgba(255, 255, 255, 0.58);
-    --glass-strong: rgba(255, 255, 255, 0.78);
-    --glass-soft: rgba(255, 255, 255, 0.42);
-    --glass-blur: 22px;
-    --glass-saturate: 170%;
-    --glass-border: rgba(255, 255, 255, 0.78);
-    /* Frosted grit, painted with `background-blend-mode: overlay` so the
-       speckle both lifts and darkens around the fill: texture without the
-       panel drifting greyer or losing its whiteness. */
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.62'/%3E%3C/svg%3E");
-    --glass-sheen:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.28);
-    --glass-edge: rgba(255, 255, 255, 0.95);
-
-    /* Aliases kept so every existing rule inherits the glass treatment. */
-    --surface: var(--glass);
-    --surface-alt: var(--glass-soft);
+    --surface: #ffffff;
+    --surface-alt: #f4f4f5;
+    --surface-hover: #ececee;
     --surface-solid: #ffffff;
 
-    --text: #10151b;
-    --text-muted: #525d6a;
-    --border: rgba(16, 21, 27, 0.10);
-    --border-strong: rgba(16, 21, 27, 0.16);
-    --navbar-bg: rgba(255, 255, 255, 0.52);
-    --link: #0063d1;
-    --link-hover: #0044a0;
-    --shadow-sm: 0 1px 2px rgba(12, 20, 34, 0.05), 0 10px 26px -14px rgba(12, 20, 34, 0.30);
-    --shadow-md: 0 2px 6px rgba(12, 20, 34, 0.06), 0 26px 54px -22px rgba(12, 20, 34, 0.38);
-    --gh-ring: #10151b;
-    --gh-cat: #ffffff;
-    --code-bg: rgba(255, 255, 255, 0.52);
-    --highlight: rgba(255, 236, 168, 0.66);
-    --highlight-border: #dcae3a;
+    /* --- Glass system --------------------------------------------------- */
+    --glass: rgba(255, 255, 255, 0.66);
+    --glass-strong: rgba(255, 255, 255, 0.82);
+    --glass-soft: rgba(255, 255, 255, 0.52);
+    --glass-blur: 20px;
+    --glass-saturate: 130%;
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");
+
+    /* --- Ink ------------------------------------------------------------ */
+    --text: #0b0b0c;
+    --text-muted: #54585f;
+
+    /* --- Structure ------------------------------------------------------ */
+    --border: rgba(0, 0, 0, 0.09);
+    --border-strong: rgba(0, 0, 0, 0.16);
+    --navbar-bg: rgba(255, 255, 255, 0.66);
+
+    /* --- Links ---------------------------------------------------------- */
+    --link: #0b0b0c;
+    --link-hover: #000000;
+    --link-underline: rgba(0, 0, 0, 0.30);
+
+    /* --- Geometry ------------------------------------------------------- */
+    --radius: 14px;
+    --radius-sm: 10px;
+    --nav-h: 64px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 14px 30px -24px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.05), 0 26px 50px -26px rgba(0, 0, 0, 0.45);
+
+    --code-bg: #f4f4f5;
+    --highlight: #f0f0ec;
+    --highlight-border: #c9c9c2;
 }
 
 html[data-theme="dark"] {
     color-scheme: dark;
 
-    /* --- Canvas: black, not blue-grey ---------------------------------- */
-    --page-bg: #020308;
+    --page-bg: #000000;
     --ambient:
-        radial-gradient(1250px 820px at 6% -12%, rgba(46, 104, 235, 0.60), transparent 60%),
-        radial-gradient(1050px 740px at 97% -6%, rgba(138, 52, 230, 0.46), transparent 58%),
-        radial-gradient(1000px 780px at 44% 116%, rgba(0, 200, 190, 0.30), transparent 62%),
-        radial-gradient(820px 640px at 78% 36%, rgba(196, 60, 140, 0.20), transparent 66%),
-        radial-gradient(760px 560px at 22% 74%, rgba(30, 80, 200, 0.28), transparent 68%);
+        radial-gradient(1150px 780px at 6% -14%, rgba(255, 255, 255, 0.10), transparent 60%),
+        radial-gradient(1000px 720px at 62% -20%, rgba(255, 255, 255, 0.055), transparent 58%),
+        radial-gradient(900px 640px at 104% 8%, rgba(255, 255, 255, 0.035), transparent 56%),
+        radial-gradient(1100px 820px at 34% 112%, rgba(255, 255, 255, 0.06), transparent 62%),
+        radial-gradient(900px 700px at 98% 98%, rgba(255, 255, 255, 0.045), transparent 60%);
 
-    /* --- Glass system -------------------------------------------------- */
-    --glass: rgba(17, 22, 29, 0.54);
-    --glass-strong: rgba(24, 30, 38, 0.80);
-    --glass-soft: rgba(26, 32, 41, 0.42);
+    --surface: #101012;
+    --surface-alt: #1c1c1f;
+    --surface-hover: #26262a;
+    --surface-solid: #0f0f11;
+
+    /* --- Glass system --------------------------------------------------- */
+    --glass: rgba(26, 26, 29, 0.55);
+    --glass-strong: rgba(34, 34, 38, 0.78);
+    --glass-soft: rgba(32, 32, 36, 0.44);
     --glass-border: rgba(255, 255, 255, 0.13);
-    /* Dark mode keeps roughly half the light-mode grain: enough to break the
-       flat fill, not enough to haze the type. */
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.34'/%3E%3C/svg%3E");
-    --glass-sheen:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-    --glass-edge: rgba(255, 255, 255, 0.06);
+    --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.28'/%3E%3C/svg%3E");
 
-    --surface-solid: #080b11;
-    --text: #e8eef6;
-    --text-muted: #8e9bab;
-    --border: rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.13);
-    --navbar-bg: rgba(4, 6, 11, 0.60);
-    --link: #6fb2ff;
-    --link-hover: #a6cdff;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 12px 32px -16px rgba(0, 0, 0, 0.95);
-    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.60), 0 32px 64px -26px rgba(0, 0, 0, 1);
-    --gh-ring: #e8eef6;
-    --gh-cat: #0f141b;
-    --code-bg: rgba(255, 255, 255, 0.045);
-    --highlight: rgba(122, 94, 20, 0.38);
-    --highlight-border: #8a6d1f;
+    --text: #f4f4f5;
+    --text-muted: #b0b0b6;
+
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.20);
+    --navbar-bg: rgba(4, 4, 5, 0.58);
+
+    --link: #f4f4f5;
+    --link-hover: #ffffff;
+    --link-underline: rgba(255, 255, 255, 0.32);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 16px 34px -26px rgba(0, 0, 0, 0.95);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6), 0 30px 56px -30px rgba(0, 0, 0, 1);
+
+    --code-bg: #141416;
+    --highlight: rgba(255, 255, 255, 0.10);
+    --highlight-border: rgba(255, 255, 255, 0.26);
 }
 
 /* ==========================================================================
    Base
    ========================================================================== */
 
-/* The ambient field is a fixed layer behind everything: the glass panels
-   blur whatever sits under them, and it must not scroll away from them. It
-   lives on html::before (negative z-index paints above the root background
-   but below all content) so no other element needs a stacking context. */
 html {
     background-color: var(--page-bg);
+    -webkit-text-size-adjust: 100%;
 }
 
+/* The ambient field is a fixed layer behind everything: the panels blur what
+   sits under them, so it must not scroll away from them. Negative z-index
+   paints above the root background but below all content. */
 html::before {
     content: "";
     position: fixed;
@@ -126,310 +131,80 @@ html::before {
 }
 
 body {
-    font-family: "Lato", sans-serif;
-    font-weight: 400;
-    padding-top: 5.0rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.62;
+    padding-top: 0;
     background-color: transparent;
     color: var(--text);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-/* Bootstrap paints .bg-light with !important; the canvas glow must show
-   through, so the body stays transparent. */
 body.bg-light {
     background-color: transparent !important;
 }
 
-a {
-    color: var(--link);
+::selection {
+    background-color: var(--text);
+    color: var(--page-bg);
 }
 
-a:hover {
+a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+a:hover,
+a:focus {
     color: var(--link-hover);
+    text-decoration-color: currentColor;
+}
+
+/* Navigation, chips, titles and buttons read as controls, not as prose:
+   no underline, colour carries the state. */
+.navbar-brand,
+.nav-link,
+.card-head a,
+.card-foot a,
+.abstract-links a,
+.citation-badge,
+.scholar-summary-brand,
+.social-link,
+.project-links a,
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a,
+.h1 a, .h2 a, .h3 a, .h4 a, .h5 a, .h6 a {
+    text-decoration: none;
 }
 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
-    font-weight: 700;
+    font-weight: 650;
+    letter-spacing: -0.015em;
     color: var(--text);
 }
 
-.card {
-    border-radius: 0.8rem!important;
+h1, .h1 { font-size: 2rem; line-height: 1.2; }
+h2, .h2 { font-size: 1.5rem; line-height: 1.3; }
+h3, .h3 { font-size: 1.25rem; }
+h4, .h4 { font-size: 1.125rem; }
+h5, .h5 { font-size: 1.0625rem; line-height: 1.4; }
+h6, .h6 { font-size: 0.9375rem; }
+
+.display-4 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; }
+
+/* In-page anchors land below the sticky toolbar, not under it. */
+h1[id], h2[id], h3[id], h4[id] {
+    scroll-margin-top: calc(var(--nav-h) + 1.25rem);
 }
 
-.card-img-overlay {
-    border-radius: 0.8rem!important;
-}
-
-.rounded-xl {
-    border-radius: 0.8rem!important;
-}
-
-.rounded-xl-bottom {
-    border-bottom-right-radius: 0.8rem !important;
-    border-bottom-left-radius: 0.8rem !important;
-}
-
-.rounded-xl-top {
-    border-top-left-radius: 0.8rem !important;
-    border-top-right-radius: 0.8rem !important;
-}
-
-.text-profile-position {
-    font-weight: 400;
-}
-
-.text-profile-bio {
-    /* font-family: "Raleway"; */
-    font-weight: 400;
-}
-
-.inline-badge {
-    height: 16px;
-    vertical-align: -10%;
-    margin-right: 2px;
-    line-break: unset;
-}
-
-.no-break {
-    white-space: nowrap;
-}
-
-.cover-image {
-    width: 180px;
-    max-height: 120px;
-}
-
-.abstract-body {
-    min-height: 100px;
-}
-
-img.lazy {
-    background-image: url('images/loading.gif');
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
-    background-size: 50px 50px;
-    min-height: 80px;
-}
-
-div.lazy {
-    background-image: url('images/loading.gif');
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
-    background-size: 50px 50px;
-    min-height: 80px;
-}
-
-.badge-publication {
-    font-size: 100%;
-}
-
-/* ==========================================================================
-   Google Scholar citations
-   ========================================================================== */
-
-.citation-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.05rem 0.55rem 0.05rem 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.7;
-    white-space: nowrap;
-    color: var(--link);
-    background-color: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    text-decoration: none;
-    vertical-align: 0.08em;
-    transition: color 0.15s ease, background-color 0.15s ease,
-                border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.citation-badge i {
-    font-size: 0.9em;
-    opacity: 0.9;
-}
-
-.citation-badge-text {
-    font-weight: 400;
-    color: var(--text-muted);
-}
-
-.citation-badge-count {
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-}
-
-.citation-badge:hover,
-.citation-badge:focus-visible {
-    color: var(--link-hover);
-    background-color: var(--surface);
-    border-color: var(--link);
-    box-shadow: var(--shadow-sm);
-    text-decoration: none;
-    transform: translateY(-1px);
-}
-
-.citation-badge:hover .citation-badge-text,
-.citation-badge:focus-visible .citation-badge-text {
-    color: var(--text);
-}
-
-.scholar-summary {
-    gap: 0.25rem 0.9rem;
-    padding: 0.55rem 0.95rem;
-    margin: 0.5rem 0 0.25rem;
-    font-size: 0.9rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    box-shadow: var(--shadow-sm);
-}
-
-.scholar-summary-brand {
-    font-weight: 700;
-    color: var(--text);
-}
-
-.scholar-summary-brand:hover,
-.scholar-summary-brand:focus {
-    color: var(--link);
-    text-decoration: none;
-}
-
-.scholar-summary-brand i {
-    margin-right: 0.35rem;
-    color: #4285f4;
-}
-
-html[data-theme="dark"] .scholar-summary-brand i {
-    color: #8ab4f8;
-}
-
-.scholar-stat {
-    color: var(--text-muted);
-}
-
-.scholar-stat b {
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-}
-
-.scholar-summary-updated {
-    margin-left: auto;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    opacity: 0.85;
-}
-
-.email-text {
-    font-family: Source Code Pro, monospace;
-}
-
-/* ==========================================================================
-   Glass surfaces
-   One recipe, applied to every panel: translucent fill + backdrop blur +
-   a hairline sheen along the top edge so the pane reads as a physical sheet
-   rather than a flat tint.
-   ========================================================================== */
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    /* Opaque fallback: keep text readable where blur is unavailable. */
-    :root { --glass: #ffffff; --glass-soft: #f4f6f9; --glass-strong: #ffffff; }
-    html[data-theme="dark"] { --glass: #11151c; --glass-soft: #161b23; --glass-strong: #171c24; }
-}
-
-.card,
-.modal-content,
-.bg-white,
-.scholar-summary,
-.news-card,
-.item-overlay-mobile,
-pre {
-    background-color: var(--glass) !important;
-    /* Grain sits in the element's own background layer, so it never crosses
-       the text the way an overlay pseudo-element would. */
-    background-image: var(--grain);
-    background-repeat: repeat;
-    background-blend-mode: overlay;
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    border: 1px solid var(--glass-border) !important;
-    box-shadow: var(--shadow-sm), var(--glass-sheen);
-    color: var(--text);
-}
-
-/* Bigger panels get the deeper shadow and a slightly rounder corner. */
-.card {
-    border-radius: var(--radius) !important;
-    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.card:hover {
-    box-shadow: var(--shadow-md), var(--glass-sheen);
-}
-
-/* Small glass chips sit on top of card glass: lighter fill, no second blur
-   layer (nested blur is expensive and invisible at this size). */
-.citation-badge,
-.project-tag,
-.pub-abstract-toggle {
-    background-color: var(--glass-soft) !important;
-    background-image: var(--grain);
-    background-blend-mode: overlay;
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    backdrop-filter: blur(8px) saturate(140%);
-    border: 1px solid var(--glass-border) !important;
-    box-shadow: inset 0 1px 0 var(--glass-edge);
-}
-
-.citation-badge:hover,
-.citation-badge:focus-visible,
-.pub-abstract-toggle:hover,
-.pub-abstract-toggle:focus-visible {
-    background-color: var(--glass-strong) !important;
-    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-edge);
-}
-
-/* Figures lifted from papers keep an opaque matte so plots are not tinted by
-   whatever glow sits behind the card. No grain here: it would sit on the image. */
-.project-figure {
-    background-color: var(--surface-solid) !important;
-    background-image: none;
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 var(--glass-edge);
-}
-
-/* ==========================================================================
-   Surfaces, borders and Bootstrap overrides (light + dark)
-   ========================================================================== */
-
-.card,
-.bg-white,
-.modal-content {
-    color: var(--text);
-}
-
-.shadow-sm {
-    box-shadow: var(--shadow-sm) !important;
-}
-
-.shadow {
-    box-shadow: var(--shadow-md) !important;
-}
-
-hr {
-    border-top-color: var(--border-strong);
-}
-
-.border-top,
-.border-bottom,
-.border,
-.border-gray {
-    border-color: var(--border-strong) !important;
+small, .small {
+    font-size: 0.875rem;
+    line-height: 1.55;
 }
 
 .text-muted,
@@ -440,25 +215,185 @@ hr {
 
 .text-body {
     color: var(--text) !important;
+    text-decoration: none;
+}
+
+.text-body:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border-top: 1px solid var(--border);
 }
 
 mark {
     background-color: var(--highlight);
-    border-bottom: 1px solid var(--highlight-border);
+    border-radius: 4px;
     color: var(--text);
-    padding: 0 2px;
+    padding: 0 3px;
 }
 
-code, kbd, pre, samp {
+mark a {
+    color: inherit;
+}
+
+code, kbd, samp {
     background-color: var(--code-bg);
     color: var(--text);
+    border-radius: 5px;
+    padding: 0.1em 0.35em;
+    font-size: 0.875em;
 }
 
 pre {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-alt) !important;
     border: 1px solid var(--border);
+    color: var(--text);
     overflow-x: auto;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   Surfaces — one frosted recipe
+   Translucent fill, a real backdrop blur, and a hairline of light along the
+   top edge so the panel reads as a physical sheet. The fill stays neutral:
+   the frost comes from the blur, never from a tint.
+   ========================================================================== */
+
+.card,
+.modal-content,
+.bg-white,
+.scholar-summary,
+.news-card {
+    background-color: var(--glass) !important;
+    /* Grain sits in the panel's own background layer, so it never crosses the
+       text the way an overlay pseudo-element would. */
+    background-image: var(--grain);
+    background-repeat: repeat;
+    background-blend-mode: overlay;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm), var(--glass-sheen);
+    color: var(--text);
+}
+
+/* No blur available: fall back to the opaque surface so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --glass: #ffffff; --glass-soft: #f4f4f5; --glass-strong: #ffffff; }
+    html[data-theme="dark"] { --glass: #101012; --glass-soft: #1c1c1f; --glass-strong: #17171a; }
+}
+
+.card,
+.rounded-xl {
+    border-radius: var(--radius) !important;
+}
+
+.rounded-xl-bottom {
+    border-bottom-right-radius: var(--radius) !important;
+    border-bottom-left-radius: var(--radius) !important;
+}
+
+.rounded-xl-top {
+    border-top-left-radius: var(--radius) !important;
+    border-top-right-radius: var(--radius) !important;
+}
+
+.card {
+    transition: border-color 0.18s ease;
+}
+
+.card:hover {
+    border-color: var(--glass-strong) !important;
+    box-shadow: var(--shadow-md), var(--glass-sheen);
+}
+
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow { box-shadow: var(--shadow-md) !important; }
+
+.border-top,
+.border-bottom,
+.border,
+.border-gray {
+    border-color: var(--border) !important;
+}
+
+/* Card section header: a small uppercase label with a hairline under it. */
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.9rem 1.35rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.card-head i {
+    font-size: 0.8125rem;
+    opacity: 0.85;
+}
+
+.card-head a {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.card-head a:hover,
+.card-head a:focus {
+    color: var(--text);
+}
+
+.card-head-link i {
+    font-size: 0.75rem;
+}
+
+.card-foot {
+    display: block;
+    padding: 0.85rem 1.35rem;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: right;
+    color: var(--text-muted);
+}
+
+/* Stacked sub-sections (Education / Experience / Awards) get air between
+   them; when they sit side by side the column gap does that job. */
+@media (max-width: 991.98px) {
+    .card-body > .row > [class*="col-"] + [class*="col-"] {
+        margin-top: 1.4rem;
+    }
+}
+
+/* Label above a group of entries inside a card body (Education, Experience). */
+.card-subhead {
+    margin-bottom: 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
 }
 
 .form-control,
@@ -485,79 +420,130 @@ select {
     color: var(--text);
 }
 
+.badge-light {
+    margin-right: 0.3rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background-color: var(--surface-alt);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Year rail on publications / blog: a quiet vertical list. */
 .nav-pills .nav-link {
     color: var(--text-muted);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.875rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-pills .nav-link:hover {
+    color: var(--text);
+    background-color: var(--surface-alt);
 }
 
 .nav-pills .nav-link.active {
-    background-color: var(--link);
-    color: #fff;
+    background-color: var(--text);
+    color: var(--page-bg);
 }
 
-/* Footer floats as its own pane instead of a full-bleed band. */
-.footer {
-    background-color: var(--glass) !important;
-    background-image: var(--grain);
-    background-blend-mode: overlay;
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    border-top: 1px solid var(--glass-border) !important;
-    box-shadow: var(--glass-sheen);
+.sticky-offset {
+    top: 5.25rem;
 }
 
-.footer .text-muted {
-    color: var(--text-muted) !important;
-}
-
-/* Publication / blog item on small screens: the overlay used to be hard-coded
-   white, which is unreadable once the theme flips. */
-.item-overlay-mobile {
-    background-color: var(--surface) !important;
+#navbar-year {
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--border);
 }
 
 /* ==========================================================================
-   Navbar + theme toggle
+   Navbar
+   Sticky, always expanded: every destination is visible at every width.
    ========================================================================== */
 
-/* The navbar is the thickest sheet in the stack: more blur, more milkiness,
-   and a bright top highlight where the light catches the edge. */
 .navbar {
-    background-color: var(--navbar-bg) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
-    backdrop-filter: blur(26px) saturate(190%);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: block;
+    padding: 0;
+    margin-bottom: 1.75rem;
+    background-color: var(--navbar-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
     border-bottom: 1px solid var(--glass-border);
-    box-shadow: var(--glass-sheen), 0 8px 32px -24px rgba(0, 0, 0, 0.55);
+    box-shadow: var(--glass-sheen), 0 10px 30px -28px rgba(0, 0, 0, 0.55);
 }
 
-.navbar-light .navbar-brand,
-.navbar-light .navbar-brand:hover {
+/* Bootstrap's `.navbar .container-xl` is a flex container with a
+   higher-specificity display, so the shell rules below carry the same
+   `.navbar` prefix to win. */
+.navbar .nav-shell {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--nav-h);
+}
+
+.navbar-brand {
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.navbar-brand strong {
+    font-weight: 650;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
     color: var(--text);
 }
 
-.navbar-light .navbar-nav .nav-link {
-    color: var(--text-muted);
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
 }
 
-.navbar-light .navbar-nav .nav-link:hover,
-.navbar-light .navbar-nav .nav-link:focus {
+.nav-links .nav-item {
+    list-style: none;
+}
+
+.nav-links .nav-link {
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+
+.nav-links .nav-link:hover,
+.nav-links .nav-link:focus {
     color: var(--text);
 }
 
-.navbar-light .navbar-nav .nav-item.active .nav-link {
-    color: var(--link) !important;
-    font-weight: 700;
+.nav-links .nav-item.active .nav-link {
+    color: var(--text);
+    font-weight: 650;
 }
 
-.navbar-light .navbar-toggler {
-    color: var(--text-muted);
-    border-color: var(--border-strong);
+.nav-label-short {
+    display: none;
 }
 
-.navbar-tools {
-    flex: none;
-}
-
+/* Theme toggle: a 1px ring, no fill until hovered. */
 .theme-toggle {
+    flex: none;
     width: 32px;
     height: 32px;
     display: inline-flex;
@@ -570,85 +556,131 @@ select {
     color: var(--text-muted);
     line-height: 1;
     cursor: pointer;
-    transition: color 0.15s ease-in-out, border-color 0.15s ease-in-out, background-color 0.15s ease-in-out;
-}
-
-/* Pinned to the far right corner of the bar, outside the centred content
-   column, so it never reads as another navigation item. */
-.navbar > .theme-toggle {
-    position: absolute;
-    top: 0.75rem;
-    right: 1.75rem;
-}
-
-/* On narrow screens the Menu button sits at the container's right edge, so keep
-   the content clear of the corner control. */
-@media (max-width: 575.98px) {
-    .navbar > .container,
-    .navbar > .container-lg,
-    .navbar > .container-md,
-    .navbar > .container-sm,
-    .navbar > .container-xl {
-        padding-right: 3.75rem;
-    }
-
-    .navbar > .theme-toggle {
-        right: 0.75rem;
-    }
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus {
     color: var(--text);
-    border-color: var(--glass-border);
-    background-color: var(--glass-strong);
-    box-shadow: inset 0 1px 0 var(--glass-edge);
+    border-color: var(--text-muted);
+    background-color: var(--surface-alt);
     outline: none;
 }
 
 .theme-toggle i {
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
 }
 
 /* Light mode offers the moon (switch to dark); dark mode offers the sun. */
-.theme-toggle .theme-toggle-sun {
-    display: none;
-}
-
-html[data-theme="dark"] .theme-toggle .theme-toggle-moon {
-    display: none;
-}
-
-html[data-theme="dark"] .theme-toggle .theme-toggle-sun {
-    display: inline-block;
-}
+.theme-toggle .theme-toggle-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .theme-toggle-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block; }
 
 /* ==========================================================================
    Home layout
-   The profile column is sized so "Syed Ibrahim Omer" stays on one line at
-   every desktop width; the old col-lg-3 left it 235px wide, which wrapped.
+   The profile column is sized so the name stays on one line at every desktop
+   width.
    ========================================================================== */
 
-@media (min-width: 992px) {
+@media (min-width: 768px) and (max-width: 991.98px) {
     .home-row > .home-side {
-        flex: 0 0 312px;
-        max-width: 312px;
+        flex: 0 0 288px;
+        max-width: 288px;
     }
 
     .home-row > .home-main {
         flex: 1 1 0%;
-        max-width: calc(100% - 312px);
+        max-width: calc(100% - 288px);
+    }
+}
+
+@media (min-width: 992px) {
+    .home-row > .home-side {
+        flex: 0 0 300px;
+        max-width: 300px;
+    }
+
+    .home-row > .home-main {
+        flex: 1 1 0%;
+        max-width: calc(100% - 300px);
     }
 }
 
 /* ==========================================================================
-   Social logos
+   Profile
+   ========================================================================== */
+
+.portrait-round {
+    width: 100%;
+    max-width: 216px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: inline-block;
+}
+
+.portrait-mobile {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+}
+
+.home-side .figure {
+    margin-bottom: 1.35rem;
+}
+
+/* The address fits the column on one line at this size. */
+.home-side .email-text {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.email-text {
+    font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: -0.01em;
+}
+
+.text-profile-position {
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.text-profile-bio {
+    font-weight: 400;
+    line-height: 1.68;
+    max-width: 72ch;
+}
+
+.inline-badge {
+    height: 16px;
+    vertical-align: -10%;
+    margin-right: 2px;
+    line-break: unset;
+}
+
+.no-break {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Social links — monochrome, brand shape only.
    ========================================================================== */
 
 .social-link {
     display: inline-block;
     vertical-align: middle;
-    text-decoration: none !important;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+
+.social-link:hover,
+.social-link:focus {
+    color: var(--text);
 }
 
 .social-icon {
@@ -658,66 +690,25 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun {
     display: inline-block;
 }
 
+.social-link-github .social-icon,
+.social-icon-github {
+    fill: currentColor;
+}
+
 .social-icon-compact {
     height: 1.05em;
     width: 1.05em;
 }
 
-/* GitHub: the official mark, filled with the current text colour. The cat is a
-   cut-out, so it always shows the card behind it: dark badge with a light cat
-   in light mode, and the reverse in dark mode. */
-.social-icon-github {
-    fill: var(--gh-ring);
-}
-
-.social-link-github {
-    color: var(--gh-ring);
-}
-
-/* alphaXiv: the brand mark is 1.42:1, so it needs more width than a square
-   glyph to read at the same optical size. Official red is too dark on black,
-   hence the lighter tint in dark mode. */
-.social-link-alphaxiv,
-.social-link-alphaxiv:hover {
-    color: #a83a3c;
-}
-
+/* alphaXiv is 1.42:1, so it needs more width than a square glyph to read at
+   the same optical size. */
 .social-link-alphaxiv .social-icon {
     width: 1.45em;
     height: 1em;
 }
 
-html[data-theme="dark"] .social-link-alphaxiv,
-html[data-theme="dark"] .social-link-alphaxiv:hover {
-    color: #d07175;
-}
-
-/* LinkedIn and ORCID keep their official brand colours in both themes. */
-.social-link-linkedin,
-.social-link-linkedin:hover {
-    color: #0a66c2;
-}
-
-.social-link-orcid,
-.social-link-orcid:hover {
-    color: #a6ce39;
-}
-
-/* Profile card: more air between the portrait and the name. */
-.home-side .figure {
-    margin-bottom: 1.55rem;
-}
-
-/* The address needed 238px in a 232px content box and broke after the dash.
-   12px monospace fits it on one line. */
-.home-side .email-text {
-    font-size: 0.75rem;
-    white-space: nowrap;
-}
-
-/* Social chips. Five brand marks plus a 1.34:1 alphaXiv glyph do not fit the
-   card's 232px content box once the gaps get generous, so the row drops its
-   inline whitespace (font-size: 0) and every gap is exactly the margin. */
+/* Five marks plus the wide alphaXiv glyph fit the profile card only when the
+   gaps are explicit margins (inline whitespace is removed). */
 .social-row {
     white-space: nowrap;
 }
@@ -732,43 +723,115 @@ html[data-theme="dark"] .social-link-alphaxiv:hover {
 }
 
 .home-side .social-row .social-icon {
-    width: 24px;
-    height: 24px;
-    font-size: 24px;
-    line-height: 24px;
+    width: 23px;
+    height: 23px;
+    font-size: 23px;
+    line-height: 23px;
 }
 
 .home-side .social-row .social-link-alphaxiv .social-icon {
-    width: 34px;
+    width: 33px;
 }
 
 /* ==========================================================================
-   Portrait
+   Scholar strip + citation badges
    ========================================================================== */
 
-.portrait-round {
-    width: 100%;
-    max-width: 230px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center 22%;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    display: inline-block;
+.citation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.05rem 0.55rem 0.05rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.7;
+    white-space: nowrap;
+    color: var(--text);
+    background-color: var(--glass-soft);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    vertical-align: 0.08em;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.citation-badge i {
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.citation-badge-text {
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.citation-badge-count {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.citation-badge:hover,
+.citation-badge:focus-visible {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.citation-badge:hover .citation-badge-text {
+    color: var(--text);
+}
+
+.scholar-summary {
+    gap: 0.25rem 1.1rem;
+    padding: 0.6rem 1rem;
+    margin: 0.5rem 0 0.25rem;
+    font-size: 0.875rem;
+}
+
+.scholar-summary-brand {
+    font-weight: 650;
+    color: var(--text);
+}
+
+.scholar-summary-brand:hover,
+.scholar-summary-brand:focus {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.scholar-summary-brand i {
+    margin-right: 0.4rem;
+    opacity: 0.7;
+}
+
+.scholar-stat {
+    color: var(--text-muted);
+}
+
+.scholar-stat b {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.scholar-summary-updated {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-muted);
 }
 
 /* ==========================================================================
-   Project showcase
+   Projects
    ========================================================================== */
 
 .project-item + .project-item {
-    border-top: 1px solid var(--border-strong);
+    border-top: 1px solid var(--border);
 }
 
 .project-figure {
     overflow: hidden;
-    border-radius: 0.6rem;
-    background-color: #ffffff;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
 }
 
@@ -778,143 +841,424 @@ html[data-theme="dark"] .social-link-alphaxiv:hover {
     height: auto;
 }
 
-/* A figure lifted from a paper or notebook keeps its own white page, so give it
-   an explicit matte instead of letting it float on the dark surface. */
 .project-figure-detail {
     max-width: 800px;
 }
 
 .project-tags {
-    margin: 0.35rem 0 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin: 0.4rem 0 0.6rem;
+}
+
+.project-tags .project-tag {
+    margin: 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+}
+
+.project-tags .project-tag + .project-tag::before {
+    content: "·";
+    margin: 0 0.45rem;
+    color: var(--text-muted);
+    opacity: 0.6;
 }
 
 .project-tag {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
     color: var(--text-muted);
-    background-color: var(--surface-alt);
-    border: 1px solid var(--border);
+    background-color: var(--glass-soft);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
     padding: 0.1rem 0.5rem;
-    margin: 0 0.25rem 0.25rem 0;
+    margin: 0 0.3rem 0.3rem 0;
 }
 
 .project-tag-primary {
-    color: #fff;
-    background-color: var(--link);
-    border-color: var(--link);
+    color: var(--page-bg);
+    background-color: var(--text);
+    border-color: var(--text);
 }
 
 .project-metrics {
-    margin: 0.5rem 0 0.5rem;
+    margin: 0.55rem 0 0.55rem;
     padding: 0;
     list-style: none;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     color: var(--text-muted);
 }
 
 .project-metrics li {
-    margin-bottom: 0.1rem;
+    margin-bottom: 0.15rem;
 }
 
 .project-metrics i {
-    width: 1rem;
-    color: var(--link);
+    width: 0.9rem;
+    font-size: 0.4rem;
+    vertical-align: 0.28em;
+    color: var(--text-muted);
+    opacity: 0.8;
 }
 
 .project-links {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
 }
 
 .project-links a {
-    margin-right: 0.85rem;
+    margin-right: 0.9rem;
     white-space: nowrap;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+}
+
+.project-links a:hover {
+    text-decoration-color: currentColor;
 }
 
 .project-summary {
     color: var(--text-muted);
 }
 
+/* Abstracts keep a readable measure instead of running the full card width. */
+.pub-abstract {
+    max-width: 68ch;
+    line-height: 1.6;
+    text-align: left;
+}
+
 /* ==========================================================================
    News
    ========================================================================== */
 
-.news-flag {
-    color: var(--highlight-border);
-    margin-right: 0.35rem;
-}
-
-html[data-theme="dark"] .news-flag {
-    color: #e3b341;
-}
-
 .news-item-highlight {
-    font-weight: 700;
+    font-weight: 600;
 }
 
-/* Publication links (Paper / arXiv / Code ...): bold and blue so they read
-   as links at a glance, on every screen size. */
+.news-card .media > .mr-3 {
+    min-width: 3.25rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.news-card .media-body .my-1 {
+    gap: 0.75rem;
+}
+
+/* A wrapped role is not a layout: the date goes under it, never mid-sentence. */
+.card-body .small.d-flex {
+    flex-direction: column;
+}
+
+.card-body .small.d-flex > .ml-auto {
+    margin-left: 0 !important;
+    margin-top: 0.1rem;
+}
+
+/* Award mark on a highlighted news item. */
+.news-flag {
+    margin-right: 0.4rem;
+    color: var(--text);
+    opacity: 0.72;
+}
+
+.news-item-highlight .news-flag {
+    opacity: 0.85;
+}
+
+/* Publication links (Paper / arXiv / Code ...): underlined text, not blue. */
 .abstract-links a {
-    font-weight: 700;
-    color: var(--link) !important;
-    text-decoration: none;
+    margin-right: 0.35rem;
+    font-weight: 600;
+    color: var(--text) !important;
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+    white-space: nowrap;
 }
 
 .abstract-links a:hover,
 .abstract-links a:focus {
-    color: var(--link-hover) !important;
-    text-decoration: underline;
+    color: var(--text) !important;
+    text-decoration-color: currentColor;
+}
+
+.item-overlay-mobile {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.item-mobile-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+/* Lazy-load placeholders: a quiet grey field instead of a spinner gif. */
+img.lazy,
+div.lazy {
+    background-color: var(--surface-alt);
+    background-image: none;
+    min-height: 80px;
+}
+
+/* Publication mark for an item with no cover: neutral dots on a grey field. */
+.bubble-visual-hash {
+    background-color: var(--surface-alt);
+    color: var(--text);
+}
+
+img.lazy:not([src*="empty"]):not(.item-mobile-cover) {
+    background-color: var(--surface-alt);
+}
+
+.cover-image {
+    width: 180px;
+    max-height: 120px;
+}
+
+.abstract-body {
+    min-height: 100px;
+}
+
+.badge-publication {
+    font-size: 100%;
 }
 
 /* ==========================================================================
-   Mobile refinements
-   The desktop grid is dense; on phones the same content needs breathing room,
-   readable tap targets, and long abstracts kept short until asked for.
+   Footer
+   ========================================================================== */
+
+.footer {
+    background-color: var(--glass-soft) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border-top: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-sheen);
+    margin-top: 3rem !important;
+    padding: 1.25rem 0;
+    font-size: 0.8125rem;
+}
+
+.footer .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ==========================================================================
+   Mobile
+   17px body and 15px metadata on one hairline-gutter column, so a phone gets
+   the same reading comfort as a laptop instead of a shrunken desktop grid.
    ========================================================================== */
 
 @media (max-width: 767.98px) {
-    /* --- Publications ------------------------------------------------- */
+    body {
+        font-size: 1rem;
+        line-height: 1.66;
+    }
 
-    /* Collapsed abstract, expanded by assets/js/pub_abstract.js. */
+    small, .small {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .pub-abstract {
+        font-size: 0.9375rem;
+        line-height: 1.62;
+    }
+
+    h1, .h1 { font-size: 1.75rem; }
+    h2, .h2 { font-size: 1.375rem; }
+    h3, .h3 { font-size: 1.1875rem; }
+    .h4 { font-size: 1.25rem; }
+    h5, .h5 { font-size: 1.0625rem; line-height: 1.38; }
+    .display-4 { font-size: 1.875rem; }
+
+    .container,
+    .container-sm,
+    .container-md,
+    .container-lg,
+    .container-xl {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar {
+        margin-bottom: 1.1rem;
+    }
+
+    /* --- Toolbar: brand and toggle on top, every destination below ------- */
+    .navbar .nav-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand theme"
+            "links links";
+        align-items: center;
+        row-gap: 0;
+        column-gap: 0.75rem;
+        min-height: 0;
+        padding-top: 0.6rem;
+    }
+
+    .navbar-brand {
+        grid-area: brand;
+        font-size: 1.0625rem;
+    }
+
+    .navbar .theme-toggle {
+        grid-area: theme;
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-links {
+        grid-area: links;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        margin: 0;
+        padding: 0.55rem 0 0.6rem;
+    }
+
+    .nav-links .nav-link {
+        font-size: 0.9375rem;
+        line-height: 1.35;
+        padding: 0.35rem 0;
+    }
+
+    .nav-label-full {
+        display: none;
+    }
+
+    .nav-label-short {
+        display: inline;
+    }
+
+    /* --- Panels --------------------------------------------------------- */
+    .card-body,
+    .card-body.p-3,
+    .card-body.p-4,
+    .card-body.p-5 {
+        padding: 1.15rem !important;
+    }
+
+    .card-head {
+        padding: 0.8rem 1.15rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.09em;
+    }
+
+    .card-head a {
+        font-size: 0.8125rem;
+    }
+
+    .card-foot {
+        padding: 0.8rem 1.15rem;
+        font-size: 0.8125rem;
+    }
+
+    .card,
+    .bg-white,
+    .rounded-xl {
+        border-radius: 12px !important;
+    }
+
+    /* --- Profile: compact hero, no pinned card -------------------------- */
+    .home-side .row.sticky-top {
+        position: static !important;
+    }
+
+    .home-side .card-body {
+        padding: 1.25rem 1.15rem 1.1rem !important;
+    }
+
+
+    .text-profile-bio {
+        text-align: left !important;
+        line-height: 1.7;
+    }
+
+    .home-side .email-text {
+        font-size: 0.875rem;
+    }
+
+    .home-side .email-text a,
+    a.email-text {
+        padding: 0.15rem 0;
+    }
+
+    .home-side .social-row .social-link {
+        margin: 0 10px;
+    }
+
+    .home-side .social-row {
+        margin-top: 0.85rem !important;
+    }
+
+    .home-side .social-row .social-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 26px;
+        line-height: 26px;
+    }
+
+    .home-side .social-row .social-link-alphaxiv .social-icon {
+        width: 37px;
+    }
+
+    /* --- Publications --------------------------------------------------- */
     .pub-abstract.is-collapsed {
         display: -webkit-box;
-        -webkit-line-clamp: 5;
+        -webkit-line-clamp: 4;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
 
     .pub-abstract-toggle {
         display: inline-block;
-        margin: 0.35rem 0 0;
-        padding: 0.22rem 0.7rem;
-        font-size: 0.75rem;
+        margin: 0.4rem 0 0;
+        padding: 0;
+        font-size: 0.875rem;
         font-weight: 600;
-        color: var(--link);
-        background-color: var(--surface-alt);
-        border: 1px solid var(--border);
-        border-radius: 999px;
+        color: var(--text-muted);
+        background: none;
+        border: 0;
+        text-decoration: underline;
+        text-decoration-color: var(--link-underline);
+        text-underline-offset: 2px;
         cursor: pointer;
     }
 
     .pub-abstract-toggle:hover,
     .pub-abstract-toggle:focus-visible {
-        color: var(--link-hover);
-        background-color: var(--surface);
-        border-color: var(--link);
+        color: var(--text);
+        text-decoration-color: currentColor;
         outline: none;
     }
 
     /* Link labels become comfortable tap targets instead of tiny [text]. */
     .abstract-links a {
         display: inline-block;
-        margin: 0.35rem 0.35rem 0 0;
-        padding: 0.28rem 0.7rem;
-        font-size: 0.78rem;
+        margin: 0.5rem 0.4rem 0 0;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.875rem;
         font-weight: 600;
-        color: var(--link);
+        color: var(--text) !important;
         background-color: var(--surface-alt);
         border: 1px solid var(--border);
         border-radius: 999px;
@@ -923,63 +1267,146 @@ html[data-theme="dark"] .news-flag {
 
     .abstract-links a:hover,
     .abstract-links a:focus {
-        color: var(--link-hover);
-        background-color: var(--surface);
-        border-color: var(--link);
+        background-color: var(--surface-hover);
+        border-color: var(--border-strong);
+        text-decoration: none;
+    }
+
+    /* Project links take the same tap-friendly chip shape. */
+    .project-links a {
+        display: inline-block;
+        margin: 0.5rem 0.4rem 0 0;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text);
+        background-color: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        text-decoration: none;
+    }
+
+    .project-links a:hover,
+    .project-links a:focus {
+        background-color: var(--surface-hover);
+        border-color: var(--border-strong);
         text-decoration: none;
     }
 
     .citation-badge {
-        margin-top: 0.25rem;
+        margin-top: 0.35rem;
+        font-size: 0.8125rem;
     }
 
-    /* --- News timeline ------------------------------------------------- */
+    .item-overlay-mobile .d-flex {
+        padding-left: 1.15rem !important;
+        padding-right: 1.15rem !important;
+    }
 
-    /* Stack the year above its entries rather than stealing width from them. */
+    /* --- News timeline: year above its entries ------------------------- */
     .news-card .media {
         display: block;
+        padding: 0.85rem 0 0.2rem;
     }
 
     .news-card .media > .mr-3 {
-        margin: 0 0 0.35rem !important;
-        font-weight: 700;
-        color: var(--text);
+        min-width: 0;
+        margin: 0 0 0.3rem !important;
+        font-size: 0.75rem;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
     }
 
     .news-card .media-body .my-1 {
-        flex-direction: column;
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        margin: 0 0 0.65rem !important;
     }
 
     .news-card .media-body .my-1 > .ml-auto {
-        margin-left: 0 !important;
-        margin-top: 0.1rem;
+        flex: none;
+        margin-left: auto !important;
+        margin-top: 0 !important;
+        font-size: 0.8125rem;
     }
 
-    /* --- Publication cards: keep long titles and metadata readable ----- */
 
-    .item-overlay-mobile .d-flex {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
+
+    /* --- Project entries: title first, badge on its line, figure last -- */
+    /* Bootstrap's flex utilities are !important, so these two are too. */
+    .project-item .d-flex.flex-wrap {
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
     }
 
-    /* --- Long chart/image thumbnails stay inside the card ------------- */
+    .project-item .d-flex.flex-wrap h5 {
+        flex: 1 1 auto;
+        margin-right: 0.5rem;
+    }
 
+    .project-item .d-flex.flex-wrap .project-tag {
+        flex: none;
+        margin-top: 0.15rem;
+    }
+
+    .project-item > [class*="col-md-4"] {
+        order: 2;
+        margin-top: 1rem;
+    }
+
+    .project-item > [class*="col-md-8"] {
+        order: 1;
+    }
+
+    /* --- Figures stay inside the card ---------------------------------- */
     .project-item img,
     .item-overlay-mobile img {
         max-width: 100%;
         height: auto;
     }
-}
 
-@media (max-width: 767.98px) {
-    /* Education / experience: put the date on its own line instead of
-       letting it crowd the degree or role. */
-    .card-body .small.d-flex {
-        flex-direction: column;
+    .project-metrics {
+        font-size: 0.9375rem;
     }
 
-    .card-body .small.d-flex > .ml-auto {
-        margin-left: 0 !important;
-        margin-top: 0.15rem;
+    .footer {
+        margin-top: 2rem !important;
+        padding: 1rem 0 1.5rem;
+    }
+
+    .footer .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .footer .text-right {
+        text-align: left !important;
+        margin-top: 0.35rem;
+    }
+}
+
+/* Very small phones: keep the four destinations on one line without a menu. */
+@media (max-width: 359.98px) {
+    .nav-links .nav-link {
+        font-size: 0.8125rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
     }
 }

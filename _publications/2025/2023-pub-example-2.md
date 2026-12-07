@@ -2,7 +2,7 @@
 title:          "Redefining Hybrid Blockchains: A Balanced Architecture"
 date:           2025-04-26 16:25:24 +0000
 selected:       true
-pub:            "ArXiv"
+pub:            "arXiv"
 pub_date:       "2025"
 # Citation count comes from Google Scholar: matched by title against _data/citations.yml.
 # Overrides: google_scholar_citations, google_scholar_url, google_scholar_title.

@@ -64,21 +64,9 @@ createBubbleInfo = function (hashGroup, n, w, h) {
     var scaleX = function (v) { return (w / 16) * v; };
     var scaleY = function (v) { return (h / 16) * v; };
     var radius = function (v) { var min = 10; var max = wh / 2; return min + ((v / 16) * (max - min)); };
-    var color = function (i) {
-        var c = [
-            "#1f77b4", "#aec7e8",  // blue
-            "#ff7f0e", "#ffbb78",  // orange
-            "#2ca02c", "#98df8a",  // green
-            "#d62728", "#ff9896",  // red
-            "#9467bd", "#c5b0d5",  // purple
-            "#8c564b", "#c49c94",  // brown
-            // "#e377c2", "#f7b6d2",  // pink
-            // "#7f7f7f", "#c7c7c7",  // gray
-            "#bcbd22", "#dbdb8d",  // yellow
-            "#17becf", "#9edae5",  // cyan
-        ];
-        return c[i % c.length];
-    };
+    // Monochrome: the mark is a neutral field of dots, drawn in the panel's own
+    // ink so it follows the light/dark theme without being redrawn.
+    var opacity = function (i) { return 0.08 + ((i % 4) * 0.045); };
 
     var bubbleInfo = [];
     for (var i = 0; i < n; i++) {
@@ -88,7 +76,7 @@ createBubbleInfo = function (hashGroup, n, w, h) {
             x: scaleX(xRel),
             y: scaleY(yRel),
             radius: radius(hashGroup[(xRel * yRel) % hashGroup.length]),
-            color: color(xRel + yRel)
+            opacity: opacity(xRel % 4)
         });
     }
     return bubbleInfo;
@@ -106,8 +94,8 @@ drawBubble = function (svg, bubbleInfo) {
         circle.setAttribute("cx", bubble.x);
         circle.setAttribute("cy", bubble.y);
         circle.setAttribute("r", bubble.radius);
-        circle.setAttribute("fill", bubble.color);
-        circle.setAttribute("fill-opacity", 0.75);
+        circle.setAttribute("fill", "currentColor");
+        circle.setAttribute("fill-opacity", bubble.opacity);
         svg.appendChild(circle);
     }
 }

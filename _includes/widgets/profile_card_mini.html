@@ -1,52 +1,38 @@
-<div class="row sticky-top" style="top: 80px">
+<div class="row sticky-top sticky-offset">
     <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body px-4 pt-4 pb-3">
-                <div class="row">
-                    <div class="col">
-                        {% if site.data.profile.portrait_url %}
-                        <!-- When the screen is wider than md, float the portrait on the right -->
-                        <div class="figure d-none d-md-block text-center">
-                            <img 
-                                src="{{ site.data.profile.portrait_url | relative_url }}" 
-                                class="portrait-round" 
-                                alt="Portrait of {{ site.data.profile.primary_name }}"
-                                data-toggle="tooltip" 
-                                data-placement="top" 
-                                title="{{ site.data.profile.portrait_caption }}">
-                        </div>
-                        <div class="mb-3 d-md-none text-center">
-                            <img src="{{ site.data.profile.portrait_url | relative_url }}" class="rounded-circle" style="max-width: 50%;" alt="Portrait">
-                        </div>
-                        {% endif %}
-                    </div>
+        <div class="card">
+            <div class="card-body px-3 pt-3 pb-2 text-center">
+                {% if site.data.profile.portrait_url %}
+                <div class="figure d-none d-md-block text-center">
+                    <img
+                        src="{{ site.data.profile.portrait_url | relative_url }}"
+                        class="portrait-round"
+                        alt="Portrait of {{ site.data.profile.primary_name }}"
+                        data-toggle="tooltip"
+                        data-placement="top"
+                        title="{{ site.data.profile.portrait_caption }}">
                 </div>
-                <div class="row">
-                    <div class="col text-center h4">
-                        {{ site.data.profile.primary_name }}
-                    </div>
+                <div class="d-md-none mb-2">
+                    <img src="{{ site.data.profile.portrait_url | relative_url }}" class="portrait-mobile" alt="Portrait of {{ site.data.profile.primary_name }}">
+                </div>
+                {% endif %}
+
+                <div class="h4 mb-1">{{ site.data.profile.primary_name }}</div>
+
+                <div class="small text-muted mb-1">
+                    {% for position in site.data.profile.positions %}
+                    {{ position.name }}{% unless forloop.last %}<br/>{% endunless %}
+                    {% endfor %}
                 </div>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        {% for position in site.data.profile.positions %}
-                        {{ position.name }}<br/>
-                        {% endfor %}
-                    </div>
+                <div class="small mb-0">
+                    <a class="email-text" href="mailto:{{ site.data.profile.email | encode_email }}">
+                        {{ site.data.profile.email | replace: "@", "(at)" }}
+                    </a>
                 </div>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        <a class="email-text" href="mailto:{{ site.data.profile.email | encode_email }}">
-                            {{ site.data.profile.email | replace: "@", "(at)" }}
-                        </a>
-                    </div>
-                </div>
-
-                <div class="row pt-2">
-                    <div class="col text-center h4 social-row">
-                        {% include widgets/social_icons.html compact=true %}
-                    </div>
+                <div class="h4 social-row mt-3 mb-0">
+                    {% include widgets/social_icons.html compact=true %}
                 </div>
             </div>
         </div>

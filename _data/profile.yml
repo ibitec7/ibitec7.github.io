@@ -23,7 +23,7 @@ orcid: 0009-0004-6630-5402
 short_bio_text_justify: true
 short_bio: >-
   <p>
-    I am an undergraduate researcher in Data Science at the City University of Hong Kong and a research-track Student Ambassador at the NVIDIA AI Technology Center Hong Kong. My research is function-space analysis of sequence models: I study the operator a network's parameters denote and how it acts on inputs, rather than the arrangement of the weights themselves. Using this, I explore and design architectural modifications that enable new capabilities, and establish when such a change provably preserves a model's existing behaviour. I apply this approach to context conditioning, low-precision training, mixture-of-experts routing, PEFT, etc.
+    I am an undergraduate researcher in Data Science at the City University of Hong Kong and a research-track Student Ambassador at the NVIDIA AI Technology Center Hong Kong. I study Efficient Sequence Modeling and Efficient ML, with a focus on hardware-software co-design. I design architectures and algorithms whose cost is reduced by construction, and the low-precision arithmetic and kernels that carry that reduction through to real hardware without destabilising training. A reduction in cost that does not survive execution is not yet a reduction, so the two are designed together.
   </p>
 
 portrait_url: /assets/images/photos/portrait.jpg

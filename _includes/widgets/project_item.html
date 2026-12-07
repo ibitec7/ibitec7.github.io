@@ -32,7 +32,7 @@
         {% if include.detailed and item.metrics %}
         <ul class="project-metrics">
             {% for metric in item.metrics %}
-            <li><i class="fas fa-angle-right"></i> {{ metric }}</li>
+            <li><i class="fas fa-circle"></i> {{ metric }}</li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -46,7 +46,7 @@
         {% if item.links %}
         <p class="project-links mb-0 mt-2">
             {% for link in item.links %}
-            <a href="{{ link[1] }}" target="_blank" rel="noopener">[{{ link[0] }}]</a>
+            <a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>
             {% endfor %}
         </p>
         {% endif %}

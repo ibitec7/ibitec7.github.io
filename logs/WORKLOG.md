@@ -11,3 +11,25 @@
 - Dropped "under the data's native measure", "coordinate frame", "invariant a transformation must respect", "empirical hope"; no em or en dashes.
 - Verified locally: `jekyll build` clean, rendered index.html carries the new string, 0 dash characters.
 - Worked.
+
+## 2026-12-07T00:00Z · profile bio rewrite to Efficient Sequence Modeling and Efficient ML
+- `_data/profile.yml` line 26: replaced the function-space framing with Efficient Sequence Modeling and Efficient ML, hardware-software co-design. Structure: cost reduced by construction, then low-precision arithmetic and kernels that carry the reduction to real hardware without destabilising training, closing on "a reduction in cost that does not survive execution is not yet a reduction, so the two are designed together."
+- Dropped per-project naming (MaRK, BXINT4) and the operator/function-space framing per user direction; dropped the applications list (conditioning, low-precision training, MoE routing, PEFT) because only two of those are instantiated.
+- Bio body 74 words. `jekyll build` needed `bundle exec` (gem rake 13.3.1 vs Gemfile 13.4.2 raised Gem::LoadError under bare `jekyll build`).
+- Verified: `bundle exec jekyll build` clean in 0.303s; `_site/index.html` and `_site/index_layout2.html` each carry the new string once, old "function-space analysis" 0 matches, 0 em/en dash characters in the rendered bio.
+- Worked. Not committed or pushed.
+
+## 2026-12-07T16:00Z · monochrome two-theme restyle, frosted panels, phone-first layout — DEPLOYED
+- `assets/css/global.css` rewritten on one neutral token set: `--page-bg`, `--text`, `--glass*`, `--border`. Light is white field with near-black ink, dark is true black. Link and icon colour, coloured ambient blobs, Lato/Fira load and all legacy glass tokens removed; body type is the system UI stack, Source Code Pro stays on the address.
+- Frosted panels restored on top of the monochrome palette: `--glass` fill, `backdrop-filter: blur(20px) saturate(1.3)`, bright top/bottom inset sheen, lift shadow, grain in the panel's own background layer (never an overlay pseudo-element, so text is never crossed). Measured from rendered pixels at dsf=2: light card L=247 against field L=238, dark card L=27 against field L=2. `@supports not (backdrop-filter)` falls back to an opaque surface.
+- Sticky bar at 0.66 / 0.58 alpha with a 24px blur: content visibly ghosts under it when scrolled, nav text still legible.
+- Phone layout: no hamburger. Two rows below 768px (name + theme toggle, then Home / Publications / Projects / CV spread edge to edge), one row above. Body 16px/1.66, metadata 14px (was 12.8), section labels 11px, headings rebalanced, cards on a 16px gutter, bio left-aligned instead of justified.
+- Publications on phones: cover moved below the text, abstract clamped to 4 lines with a "Show more" text toggle distinct from the link chips, tap-sized chips, no clipped figures. Projects: title and language badge on one row, tags as a quiet dot-separated meta line with correct casing, dot markers, chip links. News: uniform left edge, dates baseline-aligned, year labels in small caps.
+- Restored `<i class="fas fa-award news-flag">` on `highlight: true` news items in `_includes/widgets/news_card.html`, monochrome so it survives both themes (5 render on `index.html`).
+- `projects.html` had lost its front matter and was printing raw Liquid; restored, 6 entries render. `pub: "ArXiv"` corrected to `arXiv`, `ProjectPage:` label to `Project page:`.
+- `assets/js/bubble_visual_hash.js`: coverless publications draw monochrome dots in the panel's ink instead of the 10-colour matplotlib palette.
+- Trap: Bootstrap 4 utilities are `!important`, so a declarative `.project-title-row` rule loses to `d-block`/`mt-2`. Needed `!important` on the children; documented in the CSS.
+- Verified: `bundle exec jekyll build` clean; page overflow 0 and the address on one line at 320/390/576/768/900/1024/1440; light and dark screenshotted at 390 and 1440; bio string present once, old framing 0, 0 em/en dashes.
+- Deployed to `main`; GitHub Pages publish verified against the live URL.
+
+
