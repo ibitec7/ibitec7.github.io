@@ -50,6 +50,7 @@
     --link: #0063d1;
     --link-hover: #0044a0;
     --link-underline: rgba(0, 99, 209, 0.35);
+    --gh-ring: #10151b;
 
     /* --- Geometry ------------------------------------------------------- */
     --radius: 14px;
@@ -97,6 +98,7 @@ html[data-theme="dark"] {
     --link: #6fb2ff;
     --link-hover: #a6cdff;
     --link-underline: rgba(111, 178, 255, 0.42);
+    --gh-ring: #e8eef6;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 16px 34px -26px rgba(0, 0, 0, 0.95);
     --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6), 0 30px 56px -30px rgba(0, 0, 0, 1);
@@ -670,19 +672,21 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
 }
 
 /* ==========================================================================
-   Social links — monochrome, brand shape only.
+   Social links — official brand colour per platform.
+   Hover dims the mark instead of recolouring it, so a brand colour never
+   turns into something invented.
    ========================================================================== */
 
 .social-link {
     display: inline-block;
     vertical-align: middle;
-    color: var(--text-muted);
-    transition: color 0.15s ease;
+    color: inherit;
+    transition: opacity 0.15s ease;
 }
 
 .social-link:hover,
 .social-link:focus {
-    color: var(--text);
+    opacity: 0.75;
 }
 
 .social-icon {
@@ -692,9 +696,55 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
     display: inline-block;
 }
 
-.social-link-github .social-icon,
-.social-icon-github {
-    fill: currentColor;
+/* GitHub: the official mark with the cat cut out of it, so it borrows the ring
+   colour and inverts with the theme. */
+.social-link-github {
+    color: var(--gh-ring);
+}
+
+.social-icon-github,
+.social-link-github .social-icon {
+    fill: var(--gh-ring);
+}
+
+/* alphaXiv brand red is too dark on black, hence the lighter tint in dark
+   mode; the dwell state keeps the brand colour. */
+.social-link-alphaxiv,
+.social-link-alphaxiv:hover,
+.social-link-alphaxiv:focus {
+    color: #a83a3c;
+}
+
+html[data-theme="dark"] .social-link-alphaxiv,
+html[data-theme="dark"] .social-link-alphaxiv:hover,
+html[data-theme="dark"] .social-link-alphaxiv:focus {
+    color: #d07175;
+}
+
+/* Google Scholar in the profile row keeps the Google blue of its own mark. */
+.social-link-scholar,
+.social-link-scholar:hover,
+.social-link-scholar:focus {
+    color: #4285f4;
+}
+
+html[data-theme="dark"] .social-link-scholar,
+html[data-theme="dark"] .social-link-scholar:hover,
+html[data-theme="dark"] .social-link-scholar:focus {
+    color: #8ab4f8;
+}
+
+/* LinkedIn and ORCID keep their official colours in both themes. */
+.social-link-linkedin,
+.social-link-linkedin:hover,
+.social-link-linkedin:focus {
+    color: #0a66c2;
+}
+
+.social-link-orcid,
+.social-link-orcid:hover,
+.social-link-orcid:focus {
+    color: #a6ce39;
 }
 
 .social-icon-compact {

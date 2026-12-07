@@ -40,5 +40,12 @@
 - Unchanged on purpose: navbar links and the scholar summary brand stay ink (they read as chrome, not prose), and `.text-muted a` stays muted because it did before.
 - Verified: computed colours in both themes, email `rgb(0,99,209)` / `rgb(111,178,255)`, chips and card-head actions the same, badge `rgb(220,174,58)` / `rgb(227,179,65)`, nav ink.
 
+## 2026-12-07T17:02Z · social logo brand colours restored
+- `.social-link*` back to per-platform brand colour: GitHub `var(--gh-ring)` (`#10151b` / `#e8eef6`, re-added as a token, it had been dropped), Google Scholar `#4285f4` / `#8ab4f8` dark, LinkedIn `#0a66c2`, alphaXiv `#a83a3c` / `#d07175` dark, ORCID `#a6ce39`.
+- Hover no longer recolours to ink (that is what erased the brands): base `.social-link:hover` is `opacity: 0.75`, and each brand rule pins `:hover`/`:focus` to its own colour so the platform keeps its identity on hover.
+- Verified from rendered pixels of the icon row, not just computed styles: light shows ORCID green `rgb(144,192,48)`, LinkedIn `rgb(0,96,192)`, alphaXiv `rgb(168,48,48)`, Scholar `rgb(48,120,240)`, GitHub `rgb(0,0,24)`; dark shows the lightened set. Five distinct hues in both themes.
+- Known trade-off kept from before: ORCID green on white is ~1.9:1, low for a lone glyph. Left as the brand value because the alternative is a colour ORCID does not use.
+
+
 
 
