@@ -47,9 +47,9 @@
     --navbar-bg: rgba(255, 255, 255, 0.66);
 
     /* --- Links ---------------------------------------------------------- */
-    --link: #0b0b0c;
-    --link-hover: #000000;
-    --link-underline: rgba(0, 0, 0, 0.30);
+    --link: #0063d1;
+    --link-hover: #0044a0;
+    --link-underline: rgba(0, 99, 209, 0.35);
 
     /* --- Geometry ------------------------------------------------------- */
     --radius: 14px;
@@ -60,7 +60,7 @@
 
     --code-bg: #f4f4f5;
     --highlight: #f0f0ec;
-    --highlight-border: #c9c9c2;
+    --highlight-border: #dcae3a;
 }
 
 html[data-theme="dark"] {
@@ -94,16 +94,16 @@ html[data-theme="dark"] {
     --border-strong: rgba(255, 255, 255, 0.20);
     --navbar-bg: rgba(4, 4, 5, 0.58);
 
-    --link: #f4f4f5;
-    --link-hover: #ffffff;
-    --link-underline: rgba(255, 255, 255, 0.32);
+    --link: #6fb2ff;
+    --link-hover: #a6cdff;
+    --link-underline: rgba(111, 178, 255, 0.42);
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 16px 34px -26px rgba(0, 0, 0, 0.95);
     --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6), 0 30px 56px -30px rgba(0, 0, 0, 1);
 
     --code-bg: #141416;
     --highlight: rgba(255, 255, 255, 0.10);
-    --highlight-border: rgba(255, 255, 255, 0.26);
+    --highlight-border: #8a6d1f;
 }
 
 /* ==========================================================================
@@ -349,22 +349,24 @@ img {
     opacity: 0.85;
 }
 
+/* The header action ("View all", "All repositories") is a link, so it takes
+   the link palette rather than the muted label colour. */
 .card-head a {
     margin-left: auto;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--text-muted);
+    color: var(--link);
     white-space: nowrap;
 }
 
 .card-head a:hover,
 .card-head a:focus {
-    color: var(--text);
+    color: var(--link-hover);
 }
 
-.card-head-link i {
+.card-head a i {
     font-size: 0.75rem;
 }
 
@@ -746,7 +748,7 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
     font-weight: 600;
     line-height: 1.7;
     white-space: nowrap;
-    color: var(--text);
+    color: var(--link);
     background-color: var(--glass-soft);
     -webkit-backdrop-filter: blur(8px) saturate(140%);
     backdrop-filter: blur(8px) saturate(140%);
@@ -916,12 +918,13 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
 .project-links a {
     margin-right: 0.9rem;
     white-space: nowrap;
-    color: var(--text);
+    color: var(--link);
     text-decoration: underline;
-    text-decoration-color: var(--link-underline);
+    text-decoration-color: currentColor;
 }
 
 .project-links a:hover {
+    color: var(--link-hover);
     text-decoration-color: currentColor;
 }
 
@@ -941,7 +944,7 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
    ========================================================================== */
 
 .news-item-highlight {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .news-card .media > .mr-3 {
@@ -967,28 +970,27 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-sun { display: inline-block;
 
 /* Award mark on a highlighted news item. */
 .news-flag {
-    margin-right: 0.4rem;
-    color: var(--text);
-    opacity: 0.72;
+    margin-right: 0.35rem;
+    color: var(--highlight-border);
 }
 
-.news-item-highlight .news-flag {
-    opacity: 0.85;
+html[data-theme="dark"] .news-flag {
+    color: #e3b341;
 }
 
 /* Publication links (Paper / arXiv / Code ...): underlined text, not blue. */
 .abstract-links a {
     margin-right: 0.35rem;
     font-weight: 600;
-    color: var(--text) !important;
+    color: var(--link) !important;
     text-decoration: underline;
-    text-decoration-color: var(--link-underline);
+    text-decoration-color: currentColor;
     white-space: nowrap;
 }
 
 .abstract-links a:hover,
 .abstract-links a:focus {
-    color: var(--text) !important;
+    color: var(--link-hover) !important;
     text-decoration-color: currentColor;
 }
 
@@ -1258,7 +1260,7 @@ img.lazy:not([src*="empty"]):not(.item-mobile-cover) {
         padding: 0.35rem 0.8rem;
         font-size: 0.875rem;
         font-weight: 600;
-        color: var(--text) !important;
+        color: var(--link) !important;
         background-color: var(--surface-alt);
         border: 1px solid var(--border);
         border-radius: 999px;
@@ -1267,6 +1269,7 @@ img.lazy:not([src*="empty"]):not(.item-mobile-cover) {
 
     .abstract-links a:hover,
     .abstract-links a:focus {
+        color: var(--link-hover) !important;
         background-color: var(--surface-hover);
         border-color: var(--border-strong);
         text-decoration: none;
@@ -1279,7 +1282,7 @@ img.lazy:not([src*="empty"]):not(.item-mobile-cover) {
         padding: 0.35rem 0.8rem;
         font-size: 0.875rem;
         font-weight: 600;
-        color: var(--text);
+        color: var(--link);
         background-color: var(--surface-alt);
         border: 1px solid var(--border);
         border-radius: 999px;

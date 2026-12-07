@@ -33,4 +33,12 @@
 - Deployed as `449be61`, rebased over `cfc306b` (a remote citation-count update that landed while this was in progress). GitHub Pages build for `449be61` = `built` in 50.6s.
 - Verified against the live origin: `/`, `/publications`, `/projects`, `/blog` all HTTP 200; homepage bio carries "cost is reduced by construction" once and "function-space analysis" zero times; served CSS returns `--glass: rgba(255,255,255,0.66)` and `backdrop-filter: blur(20px) saturate(1.3)`; 5 `.news-flag` badges in the live HTML; phone toolbar renders as two rows at 390px.
 
+## 2026-12-07T16:16Z · link and award-badge colours restored
+- `--link` / `--link-hover` back to the pre-restyle blue: `#0063d1` / `#0044a0` light, `#6fb2ff` / `#a6cdff` dark. The email, bio links, publication chips, citation badges, project links and card-head actions inherit it.
+- `--highlight-border` back to `#dcae3a` (dark override `#e3b341` on `.news-flag`), so the award mark on highlighted news is gold again instead of inheriting ink.
+- Explicit ink overrides that survived the restyle were the reason not everything recoloured: `.abstract-links a`, `.project-links a` and `.card-head a` each set `color: var(--text)`. All three now use the link palette; `.card-head a` wins over a `.card-head-link` class rule on specificity (0,1,1 against 0,1,0), which is why the action link needed the colour on the child selector.
+- Unchanged on purpose: navbar links and the scholar summary brand stay ink (they read as chrome, not prose), and `.text-muted a` stays muted because it did before.
+- Verified: computed colours in both themes, email `rgb(0,99,209)` / `rgb(111,178,255)`, chips and card-head actions the same, badge `rgb(220,174,58)` / `rgb(227,179,65)`, nav ink.
+
+
 
