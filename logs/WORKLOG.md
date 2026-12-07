@@ -30,6 +30,7 @@
 - `assets/js/bubble_visual_hash.js`: coverless publications draw monochrome dots in the panel's ink instead of the 10-colour matplotlib palette.
 - Trap: Bootstrap 4 utilities are `!important`, so a declarative `.project-title-row` rule loses to `d-block`/`mt-2`. Needed `!important` on the children; documented in the CSS.
 - Verified: `bundle exec jekyll build` clean; page overflow 0 and the address on one line at 320/390/576/768/900/1024/1440; light and dark screenshotted at 390 and 1440; bio string present once, old framing 0, 0 em/en dashes.
-- Deployed to `main`; GitHub Pages publish verified against the live URL.
+- Deployed as `449be61`, rebased over `cfc306b` (a remote citation-count update that landed while this was in progress). GitHub Pages build for `449be61` = `built` in 50.6s.
+- Verified against the live origin: `/`, `/publications`, `/projects`, `/blog` all HTTP 200; homepage bio carries "cost is reduced by construction" once and "function-space analysis" zero times; served CSS returns `--glass: rgba(255,255,255,0.66)` and `backdrop-filter: blur(20px) saturate(1.3)`; 5 `.news-flag` badges in the live HTML; phone toolbar renders as two rows at 390px.
 
 
