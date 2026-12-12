@@ -65,3 +65,8 @@
 - Verified numerically: ink bbox x 66..446, y 111..400 (centred on 255.5), max ink radius 238.5 vs disc radius 255.5, zero ink pixels outside the disc; exact fills present in the PNG histogram: `(206,14,45)` flower, `(36,39,42)` wordmark, plus white disc and transparent corners.
 - Verified on the rendered page in both themes (headless Chromium against a local build): light and dark both show the red flower with the dark wordmark in the Experience list, entry reads Huawei Hong Kong Research Center (HKRC) / Research Intern / Dec. 2026 - Present.
 - Known limit: at 18px the wordmark degrades to a dark bar in both themes; the red flower stays legible. Same loss of detail the CityU and NVIDIA marks show at that size.
+
+## 2026-12-12T15:40Z · deployed to Pages
+- Committed `bba28f6` (path-scoped: `_data/profile.yml`, `assets/images/badges/huawei.png`, `logs/WORKLOG.md`; the two unrelated untracked files left alone) and pushed to `main`.
+- Pages build for `bba28f6` reached `built` in 48.3s. Verified live: `/` 200 (42201B) containing the Huawei entry and `badges/huawei.png`; `/assets/images/badges/huawei.png` 200 with sha256 `8f95a6145a10d44f…` identical to the local file, and the served PNG carries both `(206,14,45)` flower and `(36,39,42)` wordmark pixels; `/assets/pdf/Ibrahim_Resume.pdf` 200 (154800B).
+- `/publications`, `/projects`, `/blog` all 200; `/publications/`, `/projects/`, `/blog/` with a trailing slash are 404 — that is how this legacy Jekyll build serves top-level pages (links in the nav are extensionless), not a regression from this change.
