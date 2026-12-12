@@ -85,3 +85,14 @@
 - `https://ibitec7.github.io/assets/images/social-preview.jpg` 200, `image/jpeg`, 149935 B, sha256 `7f0029be35d0a110…` identical to the local file.
 - Live homepage carries "and a researcher at NVIDIA AITC and Huawei HKRC" three times (body plus the two preview descriptions). The phrases "Student Ambassador (Research Track)" and the 2025 news item about joining as a research-track ambassador are left as they were: they are the experience title and a dated news record, not the bio.
 - Caveat: social platforms cache previews by URL. LinkedIn needs its Post Inspector to re-scrape; Slack, WhatsApp and X may show the old (or no) card for a previously shared link.
+
+## 2026-12-12T16:20Z · regression fix + bio wording + rendered-surface gate
+- Regression I shipped in `9675f4a`: `_includes/social_meta.html` opened with `{# ... #}`, which is Jinja/Twig, not Liquid. Jekyll emitted it verbatim, the browser closed `<head>` at that text, so the 14 preview metas landed in `<body>` (DOM read: `ogInHead` 0, `ogInBody` 10) and the comment printed above the navbar. Fixed in `545606d` with `{% comment %} ... {% endcomment %}`; built and live HTML now have 10 og + 4 twitter tags before `</head>` and no stray text.
+- Bio per user instruction: "an undergraduate in Data Science", dropping "researcher" (`178ef0b`). Live HTML: new sentence 3x (body + two preview descriptions), "undergraduate researcher" 0x.
+- Rendered-surface gate, live site, cache disabled (`Network.setCacheDisabled` plus cache-busted URL): desktop 1440x900, tablet 768x1024, mobile 390x844 @2x.
+  - No horizontal overflow at any width: `scrollWidth == clientWidth` (1425/1425, 753/753, 390/390); zero elements extending past the right edge.
+  - Bio block: 641px / 7 lines at 1440, 385px / 11 lines at 768, 319px / 13 lines at 390; per-line rects at 390 span x 35..350 inside the card's 35..355 box, so nothing is clipped at the edge. Justified at >=768, left-aligned at 390.
+  - Preview metas in the parsed DOM: 10 og + 4 twitter in `<head>`, 0 in `<body>`; `document.body.innerText` starts at the navbar, not at code.
+  - Desktop and mobile screenshots read: navbar, profile card, ABOUT ME, EDUCATION & EXPERIENCE with all three badges (Huawei, CityU, NVIDIA) intact, no overlap.
+  - Pre-existing, not caused here: the 7 elements reporting clipped scroll dims are `pub-abstract` (deliberate height clamp) and `katex-mathml` (screen-reader math), and navbar links are 20px tall touch targets on mobile.
+- Verification trap to remember: the first DOM read after the fix still showed the old broken state because the browser served the cached HTML. Re-check with the cache disabled before calling a deploy fixed.
