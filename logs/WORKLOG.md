@@ -78,3 +78,10 @@
 - New `assets/images/social-preview.jpg` (1200x630, 149935 B): centre crop of `assets/images/photos/portrait.jpg` (source band y 180..761 of 1107) so the 1.91:1 card frame is chosen by us, not by each platform's cropper. Head and chin fully inside the frame.
 - Bio per user instruction: "and a research-track Student Ambassador at the NVIDIA AI Technology Center Hong Kong." became "and a researcher at NVIDIA AITC and Huawei HKRC." Rest of the paragraph untouched.
 - Verified on the local build: home emits og:title "Syed Ibrahim Omer", og:image absolute to social-preview.jpg, og:description carrying the new bio; a post emits og:type article with its own title/url; publications emits its own title/url; 14 preview metas on the page; rendered bio shows the new sentence.
+
+## 2026-12-12T15:52Z · deployed preview + bio
+- Committed `9675f4a` (path-scoped) and pushed; Pages build `9675f4a` `built` in 32.3s.
+- Verified live with a scraper user agent (`facebookexternalhit/1.1`): 14 preview tags on `/`, `og:image` absolute to `social-preview.jpg` with width 1200 / height 630 / type image/jpeg / alt, `twitter:card=summary_large_image`, `og:title` "Syed Ibrahim Omer", `og:description` carrying the new bio sentence.
+- `https://ibitec7.github.io/assets/images/social-preview.jpg` 200, `image/jpeg`, 149935 B, sha256 `7f0029be35d0a110…` identical to the local file.
+- Live homepage carries "and a researcher at NVIDIA AITC and Huawei HKRC" three times (body plus the two preview descriptions). The phrases "Student Ambassador (Research Track)" and the 2025 news item about joining as a research-track ambassador are left as they were: they are the experience title and a dated news record, not the bio.
+- Caveat: social platforms cache previews by URL. LinkedIn needs its Post Inspector to re-scrape; Slack, WhatsApp and X may show the old (or no) card for a previously shared link.
