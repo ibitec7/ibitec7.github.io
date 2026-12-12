@@ -46,6 +46,22 @@
 - Verified from rendered pixels of the icon row, not just computed styles: light shows ORCID green `rgb(144,192,48)`, LinkedIn `rgb(0,96,192)`, alphaXiv `rgb(168,48,48)`, Scholar `rgb(48,120,240)`, GitHub `rgb(0,0,24)`; dark shows the lightened set. Five distinct hues in both themes.
 - Known trade-off kept from before: ORCID green on white is ~1.9:1, low for a lone glyph. Left as the brand value because the alternative is a colour ORCID does not use.
 
+## 2026-12-08T16:00Z · site was 404, rebuilt Pages
+- Symptom: `https://ibitec7.github.io/` returned GitHub Pages "Site not found" (HTTP 404) although the Pages API said `status: built` for `966d0c6` and the last deployment status was `success` (2026-12-08T04:43Z). Resume PDF also 404.
+- Cause not confirmed by GitHub. Build records looked healthy, so the site itself was never broken, only the published artifact was gone from the edge.
+- Fix: `POST /repos/ibitec7/ibitec7.github.io/pages/builds` to rebuild from `main`. Build `966d0c6` reached `built` in 38.9s.
+- Verified live: `/` 200, `/publications`, `/projects`, `/blog` 200, `/assets/css/global.css` 200, `assets/pdf/Ibrahim_Resume.pdf` 200 with sha256 equal to the local file (7221aa06…), homepage bio carries "cost is reduced by construction" and "Efficient Sequence Modeling", `/mark/` sub-site link present.
+- No commits made; working tree still only has the two pre-existing untracked files.
 
+## 2026-12-12T14:45Z · experience: Huawei HKRC Research Intern + badge
+- `_data/profile.yml`: new first `experience` entry, Huawei Hong Kong Research Center (HKRC) / Research Intern / `Dec. 2026 - Present`, logo `/assets/images/badges/huawei.png`. Uncommitted.
+- `assets/images/badges/huawei.png` (512x512): official Huawei lockup (petal flower + HUAWEI wordmark, both `#CE0E2D`) stacked on a white disc, transparent outside the circle, to match the CityU badge treatment. Source vectors: flower from simple-icons, flower+wordmark from worldvectorlogo (`huawei-2.svg`); paths re-laid-out and recoloured, logo group centered in the disc (top/bottom white margins equal at ~129px, 18px below the wordmark baseline).
+- Verified: `bundle exec jekyll build` clean; built `index.html` emits `<img src="/assets/images/badges/huawei.png">` inside the Experience list ahead of NVIDIA; rendered page screenshot shows the red circular badge at 18px, where the wordmark reads as a red bar (unavoidable at that size) and the flower stays legible.
+- Note: `jekyll` without `bundle exec` fails on a rake 13.3.1 vs 13.4.2 Gemfile mismatch; use `bundle exec`.
 
-
+## 2026-12-12T15:15Z · Huawei badge: original colours (black wordmark), circle cutout
+- Correction to the previous entry: the badge had both paths recoloured to Huawei red. The official lockup is a red flower with a near-black wordmark, so the wordmark is back to its source colour `#24272A` and only the flower keeps `#CE0E2D`. Both are the original fills from the downloaded vector, not chosen colours.
+- Rebuilt `assets/images/badges/huawei.png` (512x512): white disc, logo group wrapped in `<clipPath>` circle so nothing can escape the disc, lockup enlarged (flower 270px wide, wordmark 380px, 21px gap) to match the optical weight of the NVIDIA and CityU marks at 18px.
+- Verified numerically: ink bbox x 66..446, y 111..400 (centred on 255.5), max ink radius 238.5 vs disc radius 255.5, zero ink pixels outside the disc; exact fills present in the PNG histogram: `(206,14,45)` flower, `(36,39,42)` wordmark, plus white disc and transparent corners.
+- Verified on the rendered page in both themes (headless Chromium against a local build): light and dark both show the red flower with the dark wordmark in the Experience list, entry reads Huawei Hong Kong Research Center (HKRC) / Research Intern / Dec. 2026 - Present.
+- Known limit: at 18px the wordmark degrades to a dark bar in both themes; the red flower stays legible. Same loss of detail the CityU and NVIDIA marks show at that size.

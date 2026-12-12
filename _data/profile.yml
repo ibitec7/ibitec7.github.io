@@ -43,6 +43,10 @@ education:
   date: Aug. 2024 - Jun. 2028 (Expected)
 
 experience:
+- name: Huawei Hong Kong Research Center (HKRC)
+  logo: /assets/images/badges/huawei.png
+  position: Research Intern
+  date: Dec. 2026 - Present
 - name: NVIDIA AI Technology Center (NVAITC)
   logo: /assets/images/badges/nvidia.png
   position: Student Ambassador (Research Track)
