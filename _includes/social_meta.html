@@ -1,5 +1,7 @@
-{# Link preview tags. Without these, scrapers fall back to the first large image on the page,
-   which was the MaRK figure. Override per page with `og_image:` in the front matter. #}
+{% comment %}
+Link preview tags. Without these, scrapers fall back to the first large image on the page,
+which was the MaRK figure. Override per page with `og_image:` in the front matter.
+{% endcomment %}
 {% if page.url == '/' %}
   {% assign og_title = site.data.profile.primary_name %}
 {% else %}
